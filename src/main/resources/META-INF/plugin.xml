@@ -10,7 +10,7 @@
         and buffers from disk. Model files stay unchanged.</p>
     ]]></description>
     <change-notes><![CDATA[
-        <p>Initial release with interactive previews for 3MF, GLB, glTF, STL, OBJ, and PLY files.</p>
+        <p>Bolder, higher-contrast icons for all six file types in light and dark themes.</p>
     ]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <depends optional="true" config-file="meshorbit-jcef.xml">com.intellij.modules.jcef</depends>

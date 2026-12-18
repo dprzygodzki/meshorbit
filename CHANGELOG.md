@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Make all six file type icons easier to distinguish at editor and Project tree sizes in light and dark themes.
+
 ## 0.1.0
 
 - Preview 3MF, GLB, glTF, STL, OBJ, and PLY files in the editor.
