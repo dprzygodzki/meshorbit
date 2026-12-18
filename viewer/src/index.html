@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' blob: data:; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>MeshOrbit</title>
+  <link rel="stylesheet" href="./viewer.css">
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="identity">
+      <svg class="mark" width="29" height="29" viewBox="0 0 29 29" aria-hidden="true">
+        <path d="M14.5 3.5 24 9v11l-9.5 5.5L5 20V9Z M5 9l9.5 5.5L24 9 M14.5 14.5v11 M10 6l9.5 5.5" />
+      </svg>
+      <div class="file">
+        <span class="product">MeshOrbit</span>
+        <span id="filename" class="filename">Model</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="fit" type="button" disabled title="Fit model (F)">Fit</button>
+      <button id="reset" type="button" disabled title="Reset view (R)">Reset view</button>
+    </div>
+  </header>
+  <main id="stage" class="stage" aria-label="Model preview">
+    <canvas id="canvas" tabindex="0" aria-label="Interactive 3D view" aria-describedby="controls"></canvas>
+    <div id="status" class="status" role="status" aria-live="polite">
+      <strong id="headline">Loading model…</strong>
+      <span id="detail"></span>
+    </div>
+  </main>
+  <footer class="footer">
+    <span id="format"></span>
+    <span id="controls">Drag to orbit · Right drag to pan · Scroll to zoom<span class="keyboard"> · Arrows to pan · +/− to zoom</span></span>
+  </footer>
+</body>
+</html>

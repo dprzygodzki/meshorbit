@@ -1,0 +1,32 @@
+<idea-plugin url="https://github.com/dprzygodzki/meshorbit">
+    <id>pl.a4code.jetbrains.meshorbit</id>
+    <name>MeshOrbit 3D Viewer</name>
+    <vendor url="https://github.com/dprzygodzki/meshorbit">Dawid Przygodzki</vendor>
+    <description><![CDATA[
+        <p>3D model viewer for 3MF, GLB, and glTF.</p>
+        <p>Open 3D models directly from the Project tool window. Drag to orbit, scroll to zoom,
+        and pan to inspect details. Fit the entire model in view or reset the camera angle.</p>
+        <p>MeshOrbit also previews STL, OBJ, and PLY files. It reads models and local glTF textures
+        and buffers from disk. Model files stay unchanged.</p>
+    ]]></description>
+    <change-notes><![CDATA[
+        <p>Initial release with interactive previews for 3MF, GLB, glTF, STL, OBJ, and PLY files.</p>
+    ]]></change-notes>
+    <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="meshorbit-jcef.xml">com.intellij.modules.jcef</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="MeshOrbit 3MF" implementationClass="pl.a4code.jetbrains.meshorbit.MeshFileType"
+                  fieldName="THREE_MF" extensions="3mf"/>
+        <fileType name="MeshOrbit GLB" implementationClass="pl.a4code.jetbrains.meshorbit.MeshFileType"
+                  fieldName="GLB" extensions="glb"/>
+        <fileType name="MeshOrbit glTF" implementationClass="pl.a4code.jetbrains.meshorbit.MeshFileType"
+                  fieldName="GLTF" extensions="gltf"/>
+        <fileType name="MeshOrbit STL" implementationClass="pl.a4code.jetbrains.meshorbit.MeshFileType"
+                  fieldName="STL" extensions="stl"/>
+        <fileType name="MeshOrbit OBJ" implementationClass="pl.a4code.jetbrains.meshorbit.MeshFileType"
+                  fieldName="OBJ" extensions="obj"/>
+        <fileType name="MeshOrbit PLY" implementationClass="pl.a4code.jetbrains.meshorbit.MeshFileType"
+                  fieldName="PLY" extensions="ply"/>
+        <fileEditorProvider implementation="pl.a4code.jetbrains.meshorbit.MeshEditorProvider"/>
+    </extensions>
+</idea-plugin>

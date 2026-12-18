@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0
+
+- Preview 3MF, GLB, glTF, STL, OBJ, and PLY files in the editor.
+- Orbit, zoom, and pan around models. Fit the model in view or reset the camera angle.
+- Load model assets from disk for offline viewing.
+- Show format-specific file icons in light and dark IDE themes.
