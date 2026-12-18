@@ -38,3 +38,7 @@ The installable archive is written to `build/distributions/`. Run `./gradlew run
 Pass `-PlocalIdePath=/path/to/idea` to build or verify against an existing IntelliJ IDEA installation. The embedded preview requires JCEF and WebGL 2.
 
 See [Marketplace listing](docs/marketplace.md) and [Changelog](CHANGELOG.md).
+
+## License
+
+MeshOrbit is licensed under the [MIT License](LICENSE). The bundled viewer includes the license notices for Three.js and fflate.

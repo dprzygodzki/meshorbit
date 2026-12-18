@@ -88,6 +88,9 @@ val bundleViewer by tasks.registering(Exec::class) {
 
 tasks.processResources {
     dependsOn(bundleViewer)
+    from("LICENSE") {
+        into("META-INF")
+    }
     from(viewerDistribution) {
         into("viewer")
     }

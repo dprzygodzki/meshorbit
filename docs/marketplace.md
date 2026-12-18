@@ -2,6 +2,8 @@
 
 **Name** MeshOrbit 3D Viewer
 
+**License** [MIT](../LICENSE)
+
 **Description**
 
 > 3D model viewer for 3MF, GLB, and glTF.
