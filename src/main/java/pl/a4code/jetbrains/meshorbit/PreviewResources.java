@@ -27,11 +27,19 @@ final class PreviewResources {
     }
 
     static String pageUrl(String name, boolean lightTheme) {
+        return pageUrl(name, lightTheme, null);
+    }
+
+    static String pageUrl(String name, boolean lightTheme, String sourceName) {
+        String url = ORIGIN + INDEX + "?model=" + encodeName(name) + "&theme=" + (lightTheme ? "light" : "dark");
+        return sourceName == null ? url : url + "&source=" + encodeName(sourceName);
+    }
+
+    private static String encodeName(String name) {
         try {
             // Encode as a path segment first, then protect query delimiters and the form-encoded plus.
-            String encoded = new URI(null, null, "/" + name, null).toASCIIString().substring(1)
+            return new URI(null, null, "/" + name, null).toASCIIString().substring(1)
                     .replace("&", "%26").replace("=", "%3D").replace("+", "%2B");
-            return ORIGIN + INDEX + "?model=" + encoded + "&theme=" + (lightTheme ? "light" : "dark");
         } catch (URISyntaxException e) {
             throw new IllegalArgumentException(e);
         }

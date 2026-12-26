@@ -3,6 +3,7 @@
 ## 0.2.0
 
 - Preview TGA images with transparency and dimensions. Fit the image, zoom and pan to inspect details.
+- Inspect the active scene in a Blender file in the 3D viewer using a local Blender installation.
 
 ## 0.1.1
 

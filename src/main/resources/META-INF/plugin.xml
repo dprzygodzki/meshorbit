@@ -3,16 +3,18 @@
     <name>MeshOrbit 3D Viewer</name>
     <vendor url="https://github.com/dprzygodzki/meshorbit">Dawid Przygodzki</vendor>
     <description><![CDATA[
-        <p>Preview 3D models and TGA images.</p>
+        <p>Preview 3D models, Blender scenes, and TGA images.</p>
         <p>Open 3D models directly from the Project tool window. Drag to orbit, scroll to zoom,
         and pan to inspect details. Fit the entire model in view or reset the camera angle.</p>
         <p>MeshOrbit also previews STL, OBJ, and PLY files. It reads models and local glTF textures
         and buffers from disk. Model files stay unchanged.</p>
         <p>Open TGA textures in the editor to inspect their colors, transparency, and dimensions.
         Fit the image in view or zoom in to inspect pixels.</p>
+        <p>Preview .blend files using a local installation of Blender 4.2 or newer.</p>
     ]]></description>
     <change-notes><![CDATA[
         <p>Preview TGA images with transparency, dimensions, zoom, and pan.</p>
+        <p>Preview Blender scenes with a local Blender 4.2 or newer installation.</p>
     ]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <depends optional="true" config-file="meshorbit-jcef.xml">com.intellij.modules.jcef</depends>
@@ -31,6 +33,8 @@
                   fieldName="PLY" extensions="ply"/>
         <fileType name="MeshOrbit TGA" implementationClass="pl.a4code.jetbrains.meshorbit.MeshFileType"
                   fieldName="TGA" extensions="tga"/>
+        <fileType name="MeshOrbit BLEND" implementationClass="pl.a4code.jetbrains.meshorbit.MeshFileType"
+                  fieldName="BLEND" extensions="blend"/>
         <fileEditorProvider implementation="pl.a4code.jetbrains.meshorbit.MeshEditorProvider"/>
     </extensions>
 </idea-plugin>

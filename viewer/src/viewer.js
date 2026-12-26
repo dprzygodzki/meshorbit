@@ -7,6 +7,7 @@ import { formats, loadModel, previewUrl } from './model.js';
 
 const params = new URLSearchParams(location.search);
 const filename = params.get('model');
+const sourceName = params.get('source');
 const theme = params.get('theme');
 if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
 const extension = filename?.split('.').pop().toLowerCase();
@@ -27,8 +28,8 @@ function showStatus(title, description = '') {
 
 if (filename) {
   const name = document.querySelector('#filename');
-  name.textContent = filename;
-  name.title = filename;
+  name.textContent = sourceName || filename;
+  name.title = sourceName || filename;
 }
 
 async function start() {
@@ -59,11 +60,11 @@ async function start() {
     return;
   }
   if (!filename.includes('.') || !formats.includes(extension)) {
-    showStatus('Unsupported file format', 'Open a 3MF, GLB, glTF, STL, OBJ, PLY, or TGA file.');
+    showStatus('Unsupported file format', 'Open a 3MF, GLB, glTF, STL, OBJ, PLY, TGA, or Blender file.');
     return;
   }
 
-  format.textContent = extension.toUpperCase();
+  format.textContent = sourceName ? 'BLEND' : extension.toUpperCase();
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });

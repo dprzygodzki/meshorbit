@@ -12,7 +12,7 @@ import java.util.Locale;
 import java.util.Set;
 
 public final class MeshEditorProvider implements FileEditorProvider, DumbAware {
-    private static final Set<String> EXTENSIONS = Set.of("3mf", "glb", "gltf", "stl", "obj", "ply", "tga");
+    private static final Set<String> EXTENSIONS = Set.of("3mf", "glb", "gltf", "stl", "obj", "ply", "tga", "blend");
 
     @Override
     public boolean accept(@NotNull Project project, @NotNull VirtualFile file) {

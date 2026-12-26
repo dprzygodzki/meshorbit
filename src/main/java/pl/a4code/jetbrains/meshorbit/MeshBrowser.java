@@ -11,20 +11,29 @@ import org.cef.browser.CefFrame;
 import org.cef.handler.CefLifeSpanHandlerAdapter;
 
 import javax.swing.JComponent;
+import java.nio.file.Path;
 
 final class MeshBrowser {
     private MeshBrowser() {
     }
 
     static JComponent createIfSupported(Disposable parent, VirtualFile file) {
-        if (!JBCefApp.isSupported()) {
+        return createIfSupported(parent, file.toNioPath(), null);
+    }
+
+    static boolean isSupported() {
+        return JBCefApp.isSupported();
+    }
+
+    static JComponent createIfSupported(Disposable parent, Path file, String sourceName) {
+        if (!isSupported()) {
             return null;
         }
-        String url = PreviewResources.pageUrl(file.getName(), JBColor.isBright());
-        var handler = new PreviewRequestHandler(new PreviewResources(file.toNioPath()), url);
+        String url = PreviewResources.pageUrl(file.getFileName().toString(), JBColor.isBright(), sourceName);
+        var handler = new PreviewRequestHandler(new PreviewResources(file), url);
         JBCefBrowser browser = new JBCefBrowser();
-        Disposer.register(parent, browser);
         try {
+            Disposer.register(parent, browser);
             var client = browser.getJBCefClient();
             client.getCefClient().addRequestHandler(handler);
             client.addLifeSpanHandler(new CefLifeSpanHandlerAdapter() {

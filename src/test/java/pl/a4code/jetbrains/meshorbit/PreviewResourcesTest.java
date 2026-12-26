@@ -30,6 +30,17 @@ class PreviewResourcesTest {
     }
 
     @Test
+    void keepsTheBlenderTitleSeparateFromTheTemporaryGlbPath() {
+        String title = "Scene + Łódź #%&=.blend";
+        URI page = URI.create(PreviewResources.pageUrl("preview.glb", true, title));
+        String[] params = page.getRawQuery().split("&", -1);
+        assertEquals(3, params.length);
+        assertEquals("model=preview.glb", params[0]);
+        assertEquals("theme=light", params[1]);
+        assertEquals("source=" + title, URLDecoder.decode(params[2], StandardCharsets.UTF_8));
+    }
+
+    @Test
     void streamsModelsAndNestedDependencies() throws Exception {
         Path directory = Files.createDirectory(temporaryDirectory.resolve("project"));
         Path model = Files.writeString(directory.resolve("Model + 100%.gltf"), "model");

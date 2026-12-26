@@ -24,9 +24,15 @@ final class MeshEditor extends UserDataHolderBase implements FileEditor {
 
     private JComponent createComponent() {
         try {
-            JComponent preview = MeshBrowser.createIfSupported(this, file);
-            if (preview != null) {
-                return preview;
+            if (MeshFileType.BLEND.getDefaultExtension().equalsIgnoreCase(file.getExtension())) {
+                if (MeshBrowser.isSupported()) {
+                    return new BlenderEditorPanel(this, file);
+                }
+            } else {
+                JComponent preview = MeshBrowser.createIfSupported(this, file);
+                if (preview != null) {
+                    return preview;
+                }
             }
         } catch (RuntimeException | LinkageError error) {
             LOG.warn("Cannot initialize the MeshOrbit preview", error);

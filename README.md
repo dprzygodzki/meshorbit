@@ -1,6 +1,6 @@
 # MeshOrbit 3D Viewer
 
-Preview 3D models and TGA images directly from the IntelliJ IDEA Project panel.
+Preview 3D models, Blender scenes, and TGA images directly from the IntelliJ IDEA Project panel.
 
 - Drag to orbit a model, scroll to zoom, and right-drag to pan.
 - Fit a model in view or reset the camera to its starting angle.
@@ -17,11 +17,14 @@ Preview 3D models and TGA images directly from the IntelliJ IDEA Project panel.
 | STL (`.stl`) | ASCII and binary geometry |
 | Wavefront OBJ (`.obj`) | Geometry and vertex colors |
 | PLY (`.ply`) | Meshes and point clouds |
+| Blender (`.blend`) | Static view of the visible geometry and glTF-compatible materials in the active scene |
 | TGA (`.tga`) | Uncompressed and RLE 24-/32-bit true-color and 8-/16-bit grayscale images, including transparency |
 
 OBJ material libraries and glTF assets using Draco, Meshopt, or KTX2 are outside the current format support. Keep the buffers and textures for a glTF file alongside the model or in its subdirectories. A 3MF preview shows model geometry. Use your slicer to inspect its print settings.
 
 The TGA preview supports up to 33,554,432 pixels total and 16,384 pixels per side.
+
+Blender previews require a local Blender 4.2 or newer installation that can open the file. Add Blender to `PATH` or set `MESHORBIT_BLENDER_PATH` to the Blender executable before starting the IDE. MeshOrbit exports a temporary GLB with file scripts disabled. Procedural materials may require baking to appear as intended in glTF.
 
 ## Install
 
