@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - Open supported files in a detected Blender, SolidCraft, or Bambu Studio installation using an icon in the preview.
+- Show launcher tooltips and errors in English and Polish.
 
 ## 0.2.0
 

@@ -11,10 +11,11 @@
         <p>Open TGA textures in the editor to inspect their colors, transparency, and dimensions.
         Fit the image in view or zoom in to inspect pixels.</p>
         <p>Preview .blend files using a local installation of Blender 4.2 or newer.</p>
+        <p>Open supported files in Blender, SolidCraft, or Bambu Studio from the preview when the app is installed.</p>
     ]]></description>
     <change-notes><![CDATA[
-        <p>Preview TGA images with transparency, dimensions, zoom, and pan.</p>
-        <p>Preview Blender scenes with a local Blender 4.2 or newer installation.</p>
+        <p>Open supported files in detected Blender, SolidCraft, or Bambu Studio installations from the preview.</p>
+        <p>Launcher tooltips and errors are available in English and Polish.</p>
     ]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <depends optional="true" config-file="meshorbit-jcef.xml">com.intellij.modules.jcef</depends>

@@ -15,6 +15,8 @@
 > Open TGA textures in the editor to inspect their colors, transparency, and dimensions. Fit the image in view or zoom in to inspect pixels.
 >
 > Preview .blend files using a local installation of Blender 4.2 or newer.
+>
+> Open supported files in Blender, SolidCraft, or Bambu Studio from the preview when the app is installed.
 
 **Suggested tags** Viewer, Graphics, Editor
 
