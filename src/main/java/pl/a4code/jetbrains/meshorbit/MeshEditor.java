@@ -31,7 +31,7 @@ final class MeshEditor extends UserDataHolderBase implements FileEditor {
         } catch (RuntimeException | LinkageError error) {
             LOG.warn("Cannot initialize the MeshOrbit preview", error);
         }
-        return new JBLabel("3D preview requires an IDE runtime with JCEF support.", SwingConstants.CENTER);
+        return new JBLabel("MeshOrbit requires an IDE runtime with JCEF support.", SwingConstants.CENTER);
     }
 
     @Override
@@ -46,7 +46,8 @@ final class MeshEditor extends UserDataHolderBase implements FileEditor {
 
     @Override
     public @NotNull String getName() {
-        return "3D Preview";
+        return MeshFileType.TGA.getDefaultExtension().equalsIgnoreCase(file.getExtension())
+                ? "Image Preview" : "3D Preview";
     }
 
     @Override

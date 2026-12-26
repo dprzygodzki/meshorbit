@@ -6,11 +6,13 @@
 
 **Description**
 
-> 3D model viewer for 3MF, GLB, and glTF.
+> Preview 3D models and TGA images.
 >
 > Open 3D models directly from the Project tool window. Drag to orbit, scroll to zoom, and pan to inspect details. Fit the entire model in view or reset the camera angle.
 >
 > MeshOrbit also previews STL, OBJ, and PLY files. It reads models and local glTF textures and buffers from disk. Model files stay unchanged.
+>
+> Open TGA textures in the editor to inspect their colors, transparency, and dimensions. Fit the image in view or zoom in to inspect pixels.
 
 **Suggested tags** Viewer, Graphics, Editor
 

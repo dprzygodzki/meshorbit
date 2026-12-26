@@ -1,11 +1,12 @@
 # MeshOrbit 3D Viewer
 
-3D model viewer for 3MF, GLB, and glTF. Open a file from the IntelliJ IDEA Project panel and inspect it in an interactive editor tab.
+Preview 3D models and TGA images directly from the IntelliJ IDEA Project panel.
 
-- Drag to orbit, scroll to zoom, and right-drag to pan.
-- Fit the entire model in view or reset the camera to its starting angle.
+- Drag to orbit a model, scroll to zoom, and right-drag to pan.
+- Fit a model in view or reset the camera to its starting angle.
+- Inspect TGA image dimensions and transparency. Scroll to zoom and drag to pan.
 - Recognize each format by its own icon in the Project panel and editor tabs.
-- Preview files locally. The viewer reads model geometry and leaves the source files untouched.
+- Preview files locally without modifying the source files.
 
 ## Supported formats
 
@@ -16,8 +17,11 @@
 | STL (`.stl`) | ASCII and binary geometry |
 | Wavefront OBJ (`.obj`) | Geometry and vertex colors |
 | PLY (`.ply`) | Meshes and point clouds |
+| TGA (`.tga`) | Uncompressed and RLE 24-/32-bit true-color and 8-/16-bit grayscale images, including transparency |
 
 OBJ material libraries and glTF assets using Draco, Meshopt, or KTX2 are outside the current format support. Keep the buffers and textures for a glTF file alongside the model or in its subdirectories. A 3MF preview shows model geometry. Use your slicer to inspect its print settings.
+
+The TGA preview supports up to 33,554,432 pixels total and 16,384 pixels per side.
 
 ## Install
 
@@ -35,7 +39,7 @@ npm --prefix viewer test
 
 The installable archive is written to `build/distributions/`. Run `./gradlew runIde` to try it in an isolated IntelliJ IDEA instance.
 
-Pass `-PlocalIdePath=/path/to/idea` to build or verify against an existing IntelliJ IDEA installation. The embedded preview requires JCEF and WebGL 2.
+Pass `-PlocalIdePath=/path/to/idea` to build or verify against an existing IntelliJ IDEA installation. The embedded preview requires JCEF. 3D models also require WebGL 2.
 
 See [Marketplace listing](docs/marketplace.md) and [Changelog](CHANGELOG.md).
 

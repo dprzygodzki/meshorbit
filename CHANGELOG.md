@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Preview TGA images with transparency and dimensions. Fit the image, zoom and pan to inspect details.
+
 ## 0.1.1
 
 - Make all six file type icons easier to distinguish at editor and Project tree sizes in light and dark themes.

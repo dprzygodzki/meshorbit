@@ -2,6 +2,7 @@ import {
   DirectionalLight, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { showTga } from './image-view.js';
 import { formats, loadModel, previewUrl } from './model.js';
 
 const params = new URLSearchParams(location.search);
@@ -16,6 +17,7 @@ const headline = document.querySelector('#headline');
 const detail = document.querySelector('#detail');
 const fitButton = document.querySelector('#fit');
 const resetButton = document.querySelector('#reset');
+const format = document.querySelector('#format');
 
 function showStatus(title, description = '') {
   headline.textContent = title;
@@ -34,12 +36,34 @@ async function start() {
     showStatus('No model selected');
     return;
   }
+  if (filename.includes('.') && extension === 'tga') {
+    showStatus('Loading image…');
+    stage.setAttribute('aria-label', 'Image preview');
+    canvas.setAttribute('aria-label', 'Interactive image view');
+    canvas.classList.add('image-canvas');
+    fitButton.title = 'Fit image (F)';
+    resetButton.textContent = '100%';
+    resetButton.title = 'Actual size (R)';
+    const controls = document.querySelector('#controls');
+    controls.firstChild.textContent = 'Drag to pan · Scroll to zoom';
+    format.textContent = 'TGA';
+    try {
+      const { width, height } = await showTga({
+        url: previewUrl(filename, location.origin),
+        stage, canvas, status, fitButton, resetButton,
+      });
+      format.textContent = `TGA · ${width} × ${height}`;
+    } catch (error) {
+      showStatus('Could not preview this image', error.message);
+    }
+    return;
+  }
   if (!filename.includes('.') || !formats.includes(extension)) {
-    showStatus('Unsupported file format', 'Open a 3MF, GLB, glTF, STL, OBJ, or PLY file.');
+    showStatus('Unsupported file format', 'Open a 3MF, GLB, glTF, STL, OBJ, PLY, or TGA file.');
     return;
   }
 
-  document.querySelector('#format').textContent = extension.toUpperCase();
+  format.textContent = extension.toUpperCase();
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });

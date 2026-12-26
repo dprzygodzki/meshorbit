@@ -9,6 +9,8 @@
   --stage: #edf2f7;
   --glow: #fbfcfe;
   --grid: #526a8817;
+  --checker-base: #edf0f4;
+  --checker-alt: #cbd3dd;
   background: var(--panel);
   color: var(--text);
   font: 13px/1.45 system-ui, sans-serif;
@@ -25,6 +27,8 @@
   --stage: #121821;
   --glow: #222c3a;
   --grid: #8da7c316;
+  --checker-base: #354151;
+  --checker-alt: #26313e;
 }
 
 * { box-sizing: border-box; }
@@ -78,6 +82,7 @@ button:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); o
 }
 
 canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.image-canvas { touch-action: none; }
 canvas:active { cursor: grabbing; }
 .stage:not(.ready) canvas { cursor: default; }
 .status {
@@ -95,7 +100,7 @@ canvas:active { cursor: grabbing; }
 .status strong { font-size: 16px; }
 .status span { font-size: 13px; color: var(--muted); max-width: 40ch; }
 .footer { min-height: 36px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
-#format { font-weight: 650; color: var(--accent); }
+#format { font-weight: 650; color: var(--accent); white-space: nowrap; }
 #controls { text-align: right; }
 
 @media (max-width: 680px) { .keyboard { display: none; } }

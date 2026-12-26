@@ -13,6 +13,7 @@ public final class MeshFileType implements FileType {
     public static final MeshFileType STL = new MeshFileType("STL", "stl", true);
     public static final MeshFileType OBJ = new MeshFileType("OBJ", "obj", false);
     public static final MeshFileType PLY = new MeshFileType("PLY", "ply", true);
+    public static final MeshFileType TGA = new MeshFileType("TGA", "tga", true);
 
     private final String format;
     private final String extension;
@@ -31,7 +32,7 @@ public final class MeshFileType implements FileType {
 
     @Override
     public @NotNull String getDescription() {
-        return format + " 3D model";
+        return this == TGA ? "TGA image" : format + " 3D model";
     }
 
     @Override
