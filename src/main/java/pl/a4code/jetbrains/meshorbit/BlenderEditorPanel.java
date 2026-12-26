@@ -18,39 +18,40 @@ import java.util.concurrent.Future;
 final class BlenderEditorPanel extends JPanel implements Disposable {
     private static final Logger LOG = Logger.getInstance(BlenderEditorPanel.class);
     private final JBLabel status = new JBLabel("Preparing Blender preview…", SwingConstants.CENTER);
+    private final VirtualFile file;
     private final Future<?> conversion;
     private volatile boolean disposed;
 
     BlenderEditorPanel(Disposable parent, VirtualFile file) {
         super(new BorderLayout());
+        this.file = file;
         add(status, BorderLayout.CENTER);
         Path source = file.toNioPath();
-        String title = file.getName();
         Disposer.register(parent, this);
-        conversion = ApplicationManager.getApplication().executeOnPooledThread(() -> convert(source, title));
+        conversion = ApplicationManager.getApplication().executeOnPooledThread(() -> convert(source));
     }
 
-    private void convert(Path source, String title) {
+    private void convert(Path source) {
         try {
             BlenderPreview preview = BlenderPreview.export(source);
             if (!Disposer.tryRegister(this, () -> closePreview(preview))) {
                 closePreview(preview);
                 return;
             }
-            update(() -> showPreview(preview, title));
+            update(() -> showPreview(preview, source));
         } catch (InterruptedException cancelled) {
             Thread.currentThread().interrupt();
         } catch (IOException failure) {
-            update(() -> status.setText(failure.getMessage()));
+            update(() -> showFallback(failure.getMessage()));
         } catch (RuntimeException failure) {
             LOG.warn("Cannot prepare the MeshOrbit Blender preview", failure);
-            update(() -> status.setText("Could not prepare this Blender preview."));
+            update(() -> showFallback("Could not prepare this Blender preview."));
         }
     }
 
-    private void showPreview(BlenderPreview preview, String title) {
+    private void showPreview(BlenderPreview preview, Path source) {
         try {
-            var browser = MeshBrowser.createIfSupported(this, preview.path(), title);
+            var browser = MeshBrowser.createIfSupported(this, preview.path(), source);
             if (browser != null) {
                 remove(status);
                 add(browser, BorderLayout.CENTER);
@@ -62,7 +63,15 @@ final class BlenderEditorPanel extends JPanel implements Disposable {
             LOG.warn("Cannot display the MeshOrbit Blender preview", failure);
         }
         closePreview(preview);
-        status.setText("Could not display this Blender preview.");
+        showFallback("Could not display this Blender preview.");
+    }
+
+    private void showFallback(String message) {
+        remove(status);
+        status.setText(message);
+        add(OpenInToolbar.wrap(this, file, status), BorderLayout.CENTER);
+        revalidate();
+        repaint();
     }
 
     private void update(Runnable action) {

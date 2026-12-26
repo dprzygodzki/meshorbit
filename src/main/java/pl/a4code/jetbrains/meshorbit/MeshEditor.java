@@ -15,13 +15,11 @@ import java.beans.PropertyChangeListener;
 final class MeshEditor extends UserDataHolderBase implements FileEditor {
     private static final Logger LOG = Logger.getInstance(MeshEditor.class);
     private final VirtualFile file;
-    private final JComponent preview;
     private final JComponent component;
 
     MeshEditor(VirtualFile file) {
         this.file = file;
-        preview = createComponent();
-        component = OpenInToolbar.wrap(this, file, preview);
+        component = createComponent();
     }
 
     private JComponent createComponent() {
@@ -39,7 +37,8 @@ final class MeshEditor extends UserDataHolderBase implements FileEditor {
         } catch (RuntimeException | LinkageError error) {
             LOG.warn("Cannot initialize the MeshOrbit preview", error);
         }
-        return new JBLabel("MeshOrbit requires an IDE runtime with JCEF support.", SwingConstants.CENTER);
+        return OpenInToolbar.wrap(this, file,
+                new JBLabel("MeshOrbit requires an IDE runtime with JCEF support.", SwingConstants.CENTER));
     }
 
     @Override
@@ -49,7 +48,7 @@ final class MeshEditor extends UserDataHolderBase implements FileEditor {
 
     @Override
     public JComponent getPreferredFocusedComponent() {
-        return preview;
+        return component;
     }
 
     @Override

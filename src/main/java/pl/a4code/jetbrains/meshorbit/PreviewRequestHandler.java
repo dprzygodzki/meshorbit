@@ -14,6 +14,7 @@ import org.cef.misc.StringRef;
 import org.cef.network.CefRequest;
 import org.cef.network.CefResponse;
 
+import javax.swing.JComponent;
 import java.io.IOException;
 
 final class PreviewRequestHandler extends CefRequestHandlerAdapter {
@@ -23,16 +24,27 @@ final class PreviewRequestHandler extends CefRequestHandlerAdapter {
 
     private final PreviewResources resources;
     private final String pageUrl;
+    private final PreviewLaunchers launchers;
+    private final JComponent component;
 
-    PreviewRequestHandler(PreviewResources resources, String pageUrl) {
+    PreviewRequestHandler(PreviewResources resources, String pageUrl, PreviewLaunchers launchers, JComponent component) {
         this.resources = resources;
         this.pageUrl = pageUrl;
+        this.launchers = launchers;
+        this.component = component;
     }
 
     @Override
     public boolean onBeforeBrowse(CefBrowser browser, CefFrame frame, CefRequest request,
                                   boolean userGesture, boolean isRedirect) {
-        return !pageUrl.equals(request.getURL());
+        String target = request.getURL();
+        if (pageUrl.equals(target)) return false;
+        // Only a click or keyboard activation in this editor can start a desktop app.
+        if (userGesture && !isRedirect && frame != null && frame.isMain()
+                && pageUrl.equals(frame.getURL()) && "GET".equals(request.getMethod())) {
+            launchers.open(target, component);
+        }
+        return true;
     }
 
     @Override

@@ -2,8 +2,9 @@
 
 ## 0.2.1
 
-- Open supported files in a detected Blender, SolidCraft, or Bambu Studio installation using an icon in the preview.
+- Open supported files in a detected Blender, SolidCraft, or Bambu Studio installation using a toolbar icon next to Fit.
 - Show launcher tooltips and errors in English and Polish.
+- Show the Blender logo for `.blend` files.
 
 ## 0.2.0
 

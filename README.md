@@ -28,7 +28,7 @@ Blender previews require a local Blender 4.2 or newer installation that can open
 
 ## Open in desktop apps
 
-The bottom-right corner of the preview shows an icon for each detected app that can open the current format. Click an icon to pass the original file to that app.
+The preview toolbar shows an icon next to **Fit** for each detected app that can open the current format. Click an icon to pass the original file to that app.
 
 | App | Formats |
 | --- | --- |

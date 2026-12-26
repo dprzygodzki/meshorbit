@@ -34,7 +34,7 @@ final class OpenInToolbar extends JPanel implements Disposable {
     static JComponent wrap(Disposable parent, VirtualFile file, JComponent preview) {
         JPanel editor = new JPanel(new BorderLayout());
         editor.add(preview, BorderLayout.CENTER);
-        editor.add(new OpenInToolbar(parent, file), BorderLayout.SOUTH);
+        editor.add(new OpenInToolbar(parent, file), BorderLayout.NORTH);
         return editor;
     }
 
@@ -43,7 +43,7 @@ final class OpenInToolbar extends JPanel implements Disposable {
         this.file = file;
         setVisible(false);
         setBackground(new JBColor(new Color(0xf7f8fa), new Color(0x181e27)));
-        setBorder(JBUI.Borders.customLine(JBColor.border(), 1, 0, 0, 0));
+        setBorder(JBUI.Borders.customLine(JBColor.border(), 0, 0, 1, 0));
         Disposer.register(parent, this);
         discovery = ApplicationManager.getApplication().executeOnPooledThread(this::detectApplications);
     }
@@ -61,7 +61,7 @@ final class OpenInToolbar extends JPanel implements Disposable {
         for (var app : apps) {
             String label = MeshOrbitBundle.message("open.in.app", app.app().label());
             JButton button = new JButton(appIcon(app));
-            button.setPreferredSize(JBUI.size(28, 26));
+            button.setPreferredSize(JBUI.size(38, 38));
             button.setToolTipText(label);
             button.getAccessibleContext().setAccessibleName(label);
             button.addActionListener(event -> open(app));
@@ -79,7 +79,7 @@ final class OpenInToolbar extends JPanel implements Disposable {
                 Icon icon = IconLoader.findIcon(iconPath.toUri().toURL());
                 if (icon != null) {
                     int edge = Math.max(icon.getIconHeight(), icon.getIconWidth());
-                    if (edge > 0) return IconUtil.scale(icon, this, (float) JBUI.scale(16) / edge);
+                    if (edge > 0) return IconUtil.scale(icon, this, (float) JBUI.scale(24) / edge);
                 }
             } catch (MalformedURLException | RuntimeException failure) {
                 LOG.debug("Cannot load an installed application's icon", failure);

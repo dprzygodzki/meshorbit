@@ -18,23 +18,28 @@ final class MeshBrowser {
     }
 
     static JComponent createIfSupported(Disposable parent, VirtualFile file) {
-        return createIfSupported(parent, file.toNioPath(), null);
+        Path path = file.toNioPath();
+        return createIfSupported(parent, path, path);
     }
 
     static boolean isSupported() {
         return JBCefApp.isSupported();
     }
 
-    static JComponent createIfSupported(Disposable parent, Path file, String sourceName) {
+    static JComponent createIfSupported(Disposable parent, Path file, Path source) {
         if (!isSupported()) {
             return null;
         }
-        String url = PreviewResources.pageUrl(file.getFileName().toString(), JBColor.isBright(), sourceName);
-        var handler = new PreviewRequestHandler(new PreviewResources(file), url);
+        boolean light = JBColor.isBright();
+        String sourceName = file.equals(source) ? null : source.getFileName().toString();
+        String url = PreviewResources.pageUrl(file.getFileName().toString(), light, sourceName);
+        var launchers = new PreviewLaunchers(source, light);
         JBCefBrowser browser = new JBCefBrowser();
         try {
             Disposer.register(parent, browser);
             var client = browser.getJBCefClient();
+            var handler = new PreviewRequestHandler(new PreviewResources(file, launchers), url,
+                    launchers, browser.getComponent());
             client.getCefClient().addRequestHandler(handler);
             client.addLifeSpanHandler(new CefLifeSpanHandlerAdapter() {
                 @Override

@@ -1,9 +1,11 @@
 package pl.a4code.jetbrains.meshorbit;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.LinkOption;
@@ -21,9 +23,15 @@ final class PreviewResources {
             "/viewer/viewer.css", "text/css");
 
     private final Path directory;
+    private final PreviewLaunchers launchers;
 
     PreviewResources(Path model) {
+        this(model, null);
+    }
+
+    PreviewResources(Path model, PreviewLaunchers launchers) {
         directory = model.toAbsolutePath().getParent();
+        this.launchers = launchers;
     }
 
     static String pageUrl(String name, boolean lightTheme) {
@@ -60,9 +68,20 @@ final class PreviewResources {
         String type = VIEWER.get(path);
         if (type != null) {
             InputStream stream = PreviewResources.class.getResourceAsStream(path);
+            if (stream != null && launchers != null && INDEX.equals(path)) {
+                try (stream) {
+                    String page = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                    byte[] content = launchers.insertInto(page).getBytes(StandardCharsets.UTF_8);
+                    return new Resource(type, new ByteArrayInputStream(content));
+                }
+            }
             return stream == null ? null : new Resource(type, stream);
         }
 
+        if (launchers != null) {
+            Resource icon = launchers.openIcon(path);
+            if (icon != null) return icon;
+        }
         Path file = resolveModel(uri);
         if (file == null) {
             return null;
