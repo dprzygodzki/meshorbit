@@ -1,17 +1,13 @@
 package pl.a4code.jetbrains.meshorbit;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.FileVisitResult;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import java.util.regex.Pattern;
 
 final class BlenderPreview implements AutoCloseable {
     private static final String BLENDER_PATH = "MESHORBIT_BLENDER_PATH";
@@ -128,43 +124,7 @@ final class BlenderPreview implements AutoCloseable {
     }
 
     static Path findBlender() throws IOException {
-        String configured = System.getenv(BLENDER_PATH);
-        if (configured != null && !configured.isBlank()) {
-            try {
-                Path executable = Path.of(configured).toAbsolutePath();
-                if (isExecutable(executable)) return executable;
-            } catch (InvalidPathException ignored) {
-                // Report the configuration error without exposing the provided path.
-            }
-            throw new IOException(BLENDER_PATH + " must point to a Blender executable.");
-        }
-
-        String system = System.getProperty("os.name");
-        String command = system.startsWith("Windows") ? "blender.exe" : "blender";
-        List<Path> candidates = new ArrayList<>();
-        String searchPath = System.getenv("PATH");
-        if (searchPath != null) {
-            for (String directory : searchPath.split(Pattern.quote(File.pathSeparator))) {
-                if (directory.isBlank()) continue;
-                try {
-                    Path parent = Path.of(directory);
-                    if (parent.isAbsolute()) candidates.add(parent.resolve(command));
-                } catch (InvalidPathException ignored) {
-                    // Ignore a malformed entry and continue searching PATH.
-                }
-            }
-        }
-        Path home = Path.of(System.getProperty("user.home"));
-        candidates.add(home.resolve(".local").resolve("bin").resolve(command));
-        if (system.startsWith("Mac")) {
-            candidates.add(Path.of("/Applications/Blender.app/Contents/MacOS/Blender"));
-            candidates.add(home.resolve("Applications/Blender.app/Contents/MacOS/Blender"));
-        }
-        return candidates.stream().filter(BlenderPreview::isExecutable).findFirst().orElse(null);
-    }
-
-    private static boolean isExecutable(Path path) {
-        return Files.isRegularFile(path) && Files.isExecutable(path);
+        return ExternalAppLauncher.findNativeBlender();
     }
 
     @Override

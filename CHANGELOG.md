@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Open supported files in a detected Blender, SolidCraft, or Bambu Studio installation using an icon in the preview.
+
 ## 0.2.0
 
 - Preview TGA images with transparency and dimensions. Fit the image, zoom and pan to inspect details.

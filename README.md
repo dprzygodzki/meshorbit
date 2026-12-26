@@ -26,6 +26,18 @@ The TGA preview supports up to 33,554,432 pixels total and 16,384 pixels per sid
 
 Blender previews require a local Blender 4.2 or newer installation that can open the file. Add Blender to `PATH` or set `MESHORBIT_BLENDER_PATH` to the Blender executable before starting the IDE. MeshOrbit exports a temporary GLB with file scripts disabled. Procedural materials may require baking to appear as intended in glTF.
 
+## Open in desktop apps
+
+The bottom-right corner of the preview shows an icon for each detected app that can open the current format. Click an icon to pass the original file to that app.
+
+| App | Formats |
+| --- | --- |
+| Blender | `.blend` |
+| SolidCraft | `.3mf`, `.stl`, `.obj`, `.ply`, `.glb`, `.gltf` |
+| Bambu Studio | `.3mf`, `.stl`, `.obj` |
+
+For custom or portable installations, set `MESHORBIT_BLENDER_PATH`, `MESHORBIT_SOLIDCRAFT_PATH`, or `MESHORBIT_BAMBU_STUDIO_PATH` to the executable before starting the IDE.
+
 ## Install
 
 In IntelliJ IDEA 2026.1–2026.3, open **Settings → Plugins**, choose **Install Plugin from Disk** from the gear menu, and select the plugin ZIP. After installation, double-click a supported file in **Project**.

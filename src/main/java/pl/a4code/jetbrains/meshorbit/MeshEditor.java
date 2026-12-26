@@ -15,11 +15,13 @@ import java.beans.PropertyChangeListener;
 final class MeshEditor extends UserDataHolderBase implements FileEditor {
     private static final Logger LOG = Logger.getInstance(MeshEditor.class);
     private final VirtualFile file;
+    private final JComponent preview;
     private final JComponent component;
 
     MeshEditor(VirtualFile file) {
         this.file = file;
-        component = createComponent();
+        preview = createComponent();
+        component = OpenInToolbar.wrap(this, file, preview);
     }
 
     private JComponent createComponent() {
@@ -47,7 +49,7 @@ final class MeshEditor extends UserDataHolderBase implements FileEditor {
 
     @Override
     public JComponent getPreferredFocusedComponent() {
-        return component;
+        return preview;
     }
 
     @Override
