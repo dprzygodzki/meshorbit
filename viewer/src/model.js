@@ -7,6 +7,8 @@ import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 
+import { applyBambuColors } from './bambu-colors.js';
+
 export const formats = Object.freeze(['3mf', 'glb', 'gltf', 'stl', 'obj', 'ply']);
 
 function createMaterial(vertexColors = false) {
@@ -49,10 +51,19 @@ export async function loadModel(format, url) {
 
   let object;
   switch (format) {
-    case '3mf':
-      object = await new ThreeMFLoader(manager).loadAsync(url);
+    case '3mf': {
+      // Keep the manager active while parsing creates any embedded texture requests.
+      manager.itemStart(url);
+      try {
+        const bytes = await new FileLoader(manager).setResponseType('arraybuffer').loadAsync(url);
+        object = new ThreeMFLoader(manager).parse(bytes);
+        applyBambuColors(object, bytes);
+      } finally {
+        manager.itemEnd(url);
+      }
       object.rotation.x = -Math.PI / 2;
       break;
+    }
     case 'glb':
     case 'gltf': {
       const gltf = await new GLTFLoader(manager).loadAsync(url);

@@ -19,6 +19,17 @@ const detail = document.querySelector('#detail');
 const fitButton = document.querySelector('#fit');
 const resetButton = document.querySelector('#reset');
 const format = document.querySelector('#format');
+const polishControls = params.get('controls') === 'pl';
+
+function labelControl(button, english, polish) {
+  const label = polishControls ? polish : english;
+  button.lang = polishControls ? 'pl' : 'en';
+  button.title = label;
+  button.setAttribute('aria-label', label);
+}
+
+labelControl(fitButton, 'Fit model (F)', 'Dopasuj model (F)');
+labelControl(resetButton, 'Reset view (R)', 'Przywróć widok (R)');
 
 function showStatus(title, description = '') {
   headline.textContent = title;
@@ -42,9 +53,9 @@ async function start() {
     stage.setAttribute('aria-label', 'Image preview');
     canvas.setAttribute('aria-label', 'Interactive image view');
     canvas.classList.add('image-canvas');
-    fitButton.title = 'Fit image (F)';
-    resetButton.textContent = '100%';
-    resetButton.title = 'Actual size (R)';
+    document.documentElement.setAttribute('data-image-preview', '');
+    labelControl(fitButton, 'Fit image (F)', 'Dopasuj obraz (F)');
+    labelControl(resetButton, 'Actual size (R)', 'Rzeczywisty rozmiar (R)');
     const controls = document.querySelector('#controls');
     controls.firstChild.textContent = 'Drag to pan · Scroll to zoom';
     format.textContent = 'TGA';

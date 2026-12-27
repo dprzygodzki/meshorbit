@@ -53,10 +53,16 @@ body {
 .identity, .file { min-width: 0; }
 .actions, .open-in-actions { flex: none; }
 .open-in-actions { display: flex; align-items: center; gap: 4px; }
-.open-in-action { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 6px; }
-.open-in-action:hover { background: var(--hover); border-color: var(--accent); }
-.open-in-action:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.open-in-action img { display: block; width: 24px; height: 24px; }
+.open-in-action, .actions button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.open-in-action img, .actions button svg { display: block; width: 24px; height: 24px; }
 .mark { flex: none; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
 .product, .filename { display: block; }
 .product { color: var(--muted); font-size: 11px; }
@@ -64,18 +70,18 @@ body {
 
 button {
   background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 6px;
   color: var(--text);
   cursor: pointer;
   font: inherit;
-  padding: 4px 10px;
-  min-height: 32px;
-  white-space: nowrap;
+  padding: 0;
 }
-button:hover:enabled { background: var(--hover); border-color: var(--accent); }
+.actions button svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.actual-size-icon { display: none; font-size: 12px; font-weight: 650; }
+:root[data-image-preview] #reset .reset-icon { display: none; }
+:root[data-image-preview] #reset .actual-size-icon { display: block; }
+.open-in-action:hover, button:hover:enabled { background: var(--hover); border-color: var(--accent); }
 button:disabled { opacity: 0.45; cursor: default; }
-button:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.open-in-action:focus-visible, button:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .stage {
   position: relative;

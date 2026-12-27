@@ -5,6 +5,8 @@
 - Open supported files in a detected Blender, SolidCraft, or Bambu Studio installation using a toolbar icon next to Fit.
 - Show launcher tooltips and errors in English and Polish.
 - Show the Blender logo for `.blend` files.
+- Match the Fit and Reset View icon buttons to the app launcher buttons.
+- Preview filament colors assigned to objects and parts in Bambu Studio 3MF projects.
 
 ## 0.2.0
 

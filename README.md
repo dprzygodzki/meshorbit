@@ -12,7 +12,7 @@ Preview 3D models, Blender scenes, and TGA images directly from the IntelliJ IDE
 
 | Format | Preview |
 | --- | --- |
-| 3MF (`.3mf`) | Meshes, components, and supported material colors |
+| 3MF (`.3mf`) | Meshes, components, supported material colors, and Bambu Studio filament colors assigned to objects or parts |
 | glTF 2.0 (`.glb`, `.gltf`) | Meshes, materials, textures, and local buffers |
 | STL (`.stl`) | ASCII and binary geometry |
 | Wavefront OBJ (`.obj`) | Geometry and vertex colors |

@@ -16,6 +16,7 @@
     <change-notes><![CDATA[
         <p>Open supported files in detected Blender, SolidCraft, or Bambu Studio installations from the preview.</p>
         <p>Launcher tooltips and errors are available in English and Polish.</p>
+        <p>Fit and Reset View use matching toolbar icons. Bambu Studio 3MF previews show filament colors assigned to objects and parts.</p>
     ]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <depends optional="true" config-file="meshorbit-jcef.xml">com.intellij.modules.jcef</depends>
