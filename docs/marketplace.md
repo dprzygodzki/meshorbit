@@ -24,9 +24,9 @@ Use the 40 × 40 SVG packaged as `META-INF/pluginIcon.svg`.
 
 ## Screenshots
 
-The 1280 × 800 captures show MeshOrbit running in IntelliJ IDEA with the default dark theme and original demo models. Use this order in the Marketplace Media section.
+The 1280 × 800 captures show MeshOrbit 0.3.0 in IntelliJ IDEA with the default dark theme. The footer shows the format and the original file size. Use this order in the Marketplace Media section.
 
-1. [Orbit a GLB model](marketplace/01-model-orbit.gif)
-2. [Preview a 3MF mounting bracket](marketplace/02-3mf-preview.png)
+1. [Orbit a GLB shell stand](marketplace/01-model-orbit.gif)
+2. [Adjust the background and filament colors of a 3MF fern bookend](marketplace/02-3mf-preview.png)
 
 The [Marketplace listing guide](https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html) covers descriptions, images, and tags. The [first upload guide](https://plugins.jetbrains.com/docs/marketplace/uploading-a-new-plugin.html) covers vendor details, licensing, and submission.
