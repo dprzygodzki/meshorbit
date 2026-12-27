@@ -1,12 +1,16 @@
 # Changelog
 
+## 0.2.2
+
+- Preview filament colors assigned to objects and parts in Bambu Studio 3MF projects.
+- Move the app launcher buttons next to Fit and match the size of the Fit and Reset View icon buttons.
+- Show Fit and Reset View tooltips in English and Polish.
+- Show the Blender logo for `.blend` files.
+
 ## 0.2.1
 
-- Open supported files in a detected Blender, SolidCraft, or Bambu Studio installation using a toolbar icon next to Fit.
+- Open supported files in a detected Blender, SolidCraft, or Bambu Studio installation using an icon in the preview.
 - Show launcher tooltips and errors in English and Polish.
-- Show the Blender logo for `.blend` files.
-- Match the Fit and Reset View icon buttons to the app launcher buttons.
-- Preview filament colors assigned to objects and parts in Bambu Studio 3MF projects.
 
 ## 0.2.0
 
