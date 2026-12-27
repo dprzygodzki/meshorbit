@@ -4,6 +4,7 @@
 
 - Change the preview background from the toolbar using presets, a color picker, or a hex value.
 - Recolor supported model colors in the preview and restore the imported colors with Reset.
+- Show the original file size next to its format in the preview.
 - Use English throughout the plugin interface.
 
 ## 0.2.2

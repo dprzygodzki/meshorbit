@@ -57,6 +57,20 @@ export function previewUrl(filename, origin) {
   return new URL('/model/' + encodeURIComponent(filename), origin).href;
 }
 
+export function formatFileSize(bytes) {
+  if (!Number.isSafeInteger(bytes) || bytes < 0) return '';
+
+  const units = ['B', 'kB', 'MB', 'GB', 'TB', 'PB'];
+  let unit = 0;
+  let divisor = 1;
+  while (bytes >= divisor * 1000 && unit < units.length - 1) {
+    divisor *= 1000;
+    unit++;
+  }
+  const amount = unit === 0 ? bytes : Math.floor(bytes / divisor * 10) / 10;
+  return `${amount} ${units[unit]}`;
+}
+
 export async function loadModel(format, url) {
   let assetError;
   const manager = new LoadingManager(undefined, undefined, (path) => { assetError ??= path; });

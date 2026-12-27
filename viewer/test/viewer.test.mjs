@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
-import { loadModel, previewUrl } from '../src/model.js';
+import { formatFileSize, loadModel, previewUrl } from '../src/model.js';
 import { collectModelColors } from '../src/model-colors.js';
+
+test('file sizes use decimal units without rounding into the next unit', () => {
+  assert.equal(formatFileSize(0), '0 B');
+  assert.equal(formatFileSize(999), '999 B');
+  assert.equal(formatFileSize(1000), '1 kB');
+  assert.equal(formatFileSize(999999), '999.9 kB');
+  assert.equal(formatFileSize(1000000), '1 MB');
+  assert.equal(formatFileSize(1257000000), '1.2 GB');
+  assert.equal(formatFileSize(NaN), '');
+});
 
 const routes = {
   '/model/ascii.stl': 'solid triangle\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid',

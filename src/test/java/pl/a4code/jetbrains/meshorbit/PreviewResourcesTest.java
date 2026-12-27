@@ -20,7 +20,7 @@ class PreviewResourcesTest {
     @Test
     void encodesOriginalFileNameAsOneQueryParameter() {
         String name = "Model + Łódź #%&=?.glb";
-        URI page = URI.create(PreviewResources.pageUrl(name, false));
+        URI page = URI.create(PreviewResources.pageUrl(name, false, null, -1));
         assertEquals("/viewer/index.html", page.getPath());
         String[] params = page.getRawQuery().split("&", -1);
         assertEquals(2, params.length);
@@ -32,12 +32,13 @@ class PreviewResourcesTest {
     @Test
     void keepsTheBlenderTitleSeparateFromTheTemporaryGlbPath() {
         String title = "Scene + Łódź #%&=.blend";
-        URI page = URI.create(PreviewResources.pageUrl("preview.glb", true, title));
+        URI page = URI.create(PreviewResources.pageUrl("preview.glb", true, title, 112800));
         String[] params = page.getRawQuery().split("&", -1);
-        assertEquals(3, params.length);
+        assertEquals(4, params.length);
         assertEquals("model=preview.glb", params[0]);
         assertEquals("theme=light", params[1]);
         assertEquals("source=" + title, URLDecoder.decode(params[2], StandardCharsets.UTF_8));
+        assertEquals("size=112800", params[3]);
     }
 
     @Test

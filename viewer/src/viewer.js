@@ -3,7 +3,7 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { showTga } from './image-view.js';
-import { formats, loadModel, previewUrl } from './model.js';
+import { formatFileSize, formats, loadModel, previewUrl } from './model.js';
 import { setupPreviewColors } from './preview-colors.js';
 
 const params = new URLSearchParams(location.search);
@@ -20,7 +20,14 @@ const detail = document.querySelector('#detail');
 const fitButton = document.querySelector('#fit');
 const resetButton = document.querySelector('#reset');
 const format = document.querySelector('#format');
+const sourceSize = Number(params.get('size') ?? NaN);
+const sizeLabel = formatFileSize(sourceSize);
 const setModelColors = setupPreviewColors(stage);
+
+function showFormat(name, dimensions) {
+  format.textContent = [name, sizeLabel, dimensions].filter(Boolean).join(' · ');
+  if (sizeLabel) format.title = `${sourceSize.toLocaleString('en-US')} bytes`;
+}
 
 function labelControl(button, label) {
   button.title = label;
@@ -54,13 +61,13 @@ async function start() {
     labelControl(resetButton, 'Actual size (R)');
     const controls = document.querySelector('#controls');
     controls.firstChild.textContent = 'Drag to pan · Scroll to zoom';
-    format.textContent = 'TGA';
+    showFormat('TGA');
     try {
       const { width, height } = await showTga({
         url: previewUrl(filename, location.origin),
         stage, canvas, status, fitButton, resetButton,
       });
-      format.textContent = `TGA · ${width} × ${height}`;
+      showFormat('TGA', `${width} × ${height}`);
     } catch (error) {
       showStatus('Could not preview this image', error.message);
     }
@@ -71,7 +78,7 @@ async function start() {
     return;
   }
 
-  format.textContent = sourceName ? 'BLEND' : extension.toUpperCase();
+  showFormat(sourceName ? 'BLEND' : extension.toUpperCase());
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });

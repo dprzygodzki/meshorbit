@@ -34,13 +34,10 @@ final class PreviewResources {
         this.launchers = launchers;
     }
 
-    static String pageUrl(String name, boolean lightTheme) {
-        return pageUrl(name, lightTheme, null);
-    }
-
-    static String pageUrl(String name, boolean lightTheme, String sourceName) {
+    static String pageUrl(String name, boolean lightTheme, String sourceName, long sourceSize) {
         String url = ORIGIN + INDEX + "?model=" + encodeName(name) + "&theme=" + (lightTheme ? "light" : "dark");
-        return sourceName == null ? url : url + "&source=" + encodeName(sourceName);
+        if (sourceName != null) url += "&source=" + encodeName(sourceName);
+        return sourceSize < 0 ? url : url + "&size=" + sourceSize;
     }
 
     private static String encodeName(String name) {

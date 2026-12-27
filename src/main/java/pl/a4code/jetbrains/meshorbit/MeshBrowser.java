@@ -11,6 +11,8 @@ import org.cef.browser.CefFrame;
 import org.cef.handler.CefLifeSpanHandlerAdapter;
 
 import javax.swing.JComponent;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 final class MeshBrowser {
@@ -32,7 +34,7 @@ final class MeshBrowser {
         }
         boolean light = JBColor.isBright();
         String sourceName = file.equals(source) ? null : source.getFileName().toString();
-        String url = PreviewResources.pageUrl(file.getFileName().toString(), light, sourceName);
+        String url = PreviewResources.pageUrl(file.getFileName().toString(), light, sourceName, fileSize(source));
         var launchers = new PreviewLaunchers(source, light);
         JBCefBrowser browser = new JBCefBrowser();
         try {
@@ -52,6 +54,14 @@ final class MeshBrowser {
         } catch (RuntimeException | LinkageError error) {
             Disposer.dispose(browser);
             throw error;
+        }
+    }
+
+    private static long fileSize(Path source) {
+        try {
+            return Files.size(source);
+        } catch (IOException ignored) {
+            return -1;
         }
     }
 }
