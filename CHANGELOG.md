@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Change the preview background from the toolbar using presets, a color picker, or a hex value.
+- Recolor supported model colors in the preview and restore the imported colors with Reset.
+- Use English throughout the plugin interface.
+
 ## 0.2.2
 
 - Preview filament colors assigned to objects and parts in Bambu Studio 3MF projects.

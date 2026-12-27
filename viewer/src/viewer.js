@@ -4,6 +4,7 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { showTga } from './image-view.js';
 import { formats, loadModel, previewUrl } from './model.js';
+import { setupPreviewColors } from './preview-colors.js';
 
 const params = new URLSearchParams(location.search);
 const filename = params.get('model');
@@ -19,17 +20,12 @@ const detail = document.querySelector('#detail');
 const fitButton = document.querySelector('#fit');
 const resetButton = document.querySelector('#reset');
 const format = document.querySelector('#format');
-const polishControls = params.get('controls') === 'pl';
+const setModelColors = setupPreviewColors(stage);
 
-function labelControl(button, english, polish) {
-  const label = polishControls ? polish : english;
-  button.lang = polishControls ? 'pl' : 'en';
+function labelControl(button, label) {
   button.title = label;
   button.setAttribute('aria-label', label);
 }
-
-labelControl(fitButton, 'Fit model (F)', 'Dopasuj model (F)');
-labelControl(resetButton, 'Reset view (R)', 'Przywróć widok (R)');
 
 function showStatus(title, description = '') {
   headline.textContent = title;
@@ -54,8 +50,8 @@ async function start() {
     canvas.setAttribute('aria-label', 'Interactive image view');
     canvas.classList.add('image-canvas');
     document.documentElement.setAttribute('data-image-preview', '');
-    labelControl(fitButton, 'Fit image (F)', 'Dopasuj obraz (F)');
-    labelControl(resetButton, 'Actual size (R)', 'Rzeczywisty rozmiar (R)');
+    labelControl(fitButton, 'Fit image (F)');
+    labelControl(resetButton, 'Actual size (R)');
     const controls = document.querySelector('#controls');
     controls.firstChild.textContent = 'Drag to pan · Scroll to zoom';
     format.textContent = 'TGA';
@@ -137,6 +133,7 @@ async function start() {
   try {
     const object = await loadModel(extension, previewUrl(filename, location.origin));
     scene.add(object);
+    setModelColors(object, render);
     controls.enabled = true;
     fit(homeDirection);
     fitButton.disabled = false;

@@ -2,14 +2,21 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { loadModel, previewUrl } from '../src/model.js';
+import { collectModelColors } from '../src/model-colors.js';
 
 const routes = {
   '/model/ascii.stl': 'solid triangle\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid',
   '/model/a%20%23%25.obj': 'v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n',
   '/model/empty.obj': 'o empty\n',
+  '/model/colors.obj': 'v 0 0 0 1 0 0\nv 1 0 0 0 1 0\nv 0 1 0 1 0 0\nf 1 2 3\n',
   '/model/points.ply': [
     'ply', 'format ascii 1.0', 'element vertex 3', 'property float x', 'property float y',
     'property float z', 'end_header', '0 0 0', '1 0 0', '0 1 0',
+  ].join('\n'),
+  '/model/colors.ply': [
+    'ply', 'format ascii 1.0', 'element vertex 3', 'property float x', 'property float y',
+    'property float z', 'property uchar red', 'property uchar green', 'property uchar blue',
+    'end_header', '0 0 0 255 0 0', '1 0 0 0 255 0', '0 1 0 255 0 0',
   ].join('\n'),
 };
 
@@ -23,6 +30,15 @@ const gltf = {
   buffers: [{ byteLength: 36, uri: 'mesh%20data.bin' }],
 };
 routes['/model/mesh.gltf'] = JSON.stringify(gltf);
+routes['/model/colors.gltf'] = JSON.stringify({
+  ...gltf,
+  materials: [{ pbrMetallicRoughness: { baseColorFactor: [1, 0, 0, 1] } }, {}],
+  meshes: [{ primitives: [
+    { attributes: { POSITION: 0 }, material: 0 },
+    { attributes: { POSITION: 0 }, material: 1, mode: 0 },
+    { attributes: { POSITION: 0 } },
+  ] }],
+});
 routes['/model/mesh%20data.bin'] = Buffer.from(new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]).buffer);
 routes['/model/remote.gltf'] = JSON.stringify({
   ...gltf,
@@ -52,10 +68,30 @@ test('geometry loaders accept project assets and reject empty scenes and remote 
   const origin = 'http://127.0.0.1:' + server.address().port;
   const load = (format, filename) => loadModel(format, previewUrl(filename, origin));
 
-  assert.ok((await load('stl', 'ascii.stl')).children[0].isMesh);
-  assert.ok((await load('obj', 'a #%.obj')).children[0].children[0].isMesh);
-  assert.ok((await load('ply', 'points.ply')).children[0].isPoints);
-  assert.ok((await load('gltf', 'mesh.gltf')).children[0].children[0].isMesh);
+  const stl = await load('stl', 'ascii.stl');
+  const obj = await load('obj', 'a #%.obj');
+  const ply = await load('ply', 'points.ply');
+  const gltfModel = await load('gltf', 'mesh.gltf');
+  assert.ok(stl.children[0].isMesh);
+  assert.ok(obj.children[0].children[0].isMesh);
+  assert.ok(ply.children[0].isPoints);
+  assert.ok(gltfModel.children[0].children[0].isMesh);
+  for (const model of [stl, obj, ply, gltfModel]) assert.deepEqual(collectModelColors(model), []);
+
+  const imported = await load('gltf', 'colors.gltf');
+  const [red, white] = collectModelColors(imported);
+  assert.deepEqual(collectModelColors(imported).map((entry) => entry.color), ['#ff0000', '#ffffff']);
+  const parts = imported.children[0].children[0].children;
+  white.set('#123456');
+  assert.deepEqual(parts.map(({ material }) => material.color.getHexString()), ['ff0000', '123456', 'ffffff']);
+  white.reset();
+  assert.equal(parts[1].material.color.getHexString(), 'ffffff');
+  assert.equal(red.color, '#ff0000');
+
+  for (const [format, filename] of [['obj', 'colors.obj'], ['ply', 'colors.ply']]) {
+    const colored = await load(format, filename);
+    assert.deepEqual(collectModelColors(colored).map((entry) => entry.color), ['#ff0000', '#00ff00']);
+  }
   await assert.rejects(load('obj', 'empty.obj'), /no usable geometry/);
   await assert.rejects(load('gltf', 'remote.gltf'), /must be local/);
 });

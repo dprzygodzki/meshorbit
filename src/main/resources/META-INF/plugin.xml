@@ -12,11 +12,12 @@
         Fit the image in view or zoom in to inspect pixels.</p>
         <p>Preview .blend files using a local installation of Blender 4.2 or newer.</p>
         <p>Open supported files in Blender, SolidCraft, or Bambu Studio from the preview when the app is installed.</p>
+        <p>Choose a preview background and recolor supported model colors from the toolbar.</p>
     ]]></description>
     <change-notes><![CDATA[
-        <p>Bambu Studio 3MF previews show filament colors assigned to objects and parts.</p>
-        <p>App launchers sit next to Fit. Fit and Reset View use matching icon buttons with English and Polish tooltips.</p>
-        <p>Blender files use the Blender logo.</p>
+        <p>Choose a preview background from presets, a color picker, or a hex value.</p>
+        <p>Recolor supported model colors in the preview and reset them to their imported values.</p>
+        <p>The plugin interface uses English.</p>
     ]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <depends optional="true" config-file="meshorbit-jcef.xml">com.intellij.modules.jcef</depends>

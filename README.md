@@ -4,6 +4,7 @@ Preview 3D models, Blender scenes, and TGA images directly from the IntelliJ IDE
 
 - Drag to orbit a model, scroll to zoom, and right-drag to pan.
 - Fit a model in view or reset the camera to its starting angle.
+- Open **Preview colors** from the palette icon to change the background or recolor supported model colors. Use **Reset** to restore the IDE theme or the imported colors. Each change applies to the current preview.
 - Inspect TGA image dimensions and transparency. Scroll to zoom and drag to pan.
 - Recognize each format by its own icon in the Project panel and editor tabs.
 - Preview files locally without modifying the source files.
@@ -25,6 +26,8 @@ OBJ material libraries and glTF assets using Draco, Meshopt, or KTX2 are outside
 The TGA preview supports up to 33,554,432 pixels total and 16,384 pixels per side.
 
 Blender previews require a local Blender 4.2 or newer installation that can open the file. Add Blender to `PATH` or set `MESHORBIT_BLENDER_PATH` to the Blender executable before starting the IDE. MeshOrbit exports a temporary GLB with file scripts disabled. Procedural materials may require baking to appear as intended in glTF.
+
+**Model colors** groups matching solid material colors, Bambu Studio filament colors, and supported discrete vertex colors. Preview color changes preserve textures and transparency.
 
 ## Open in desktop apps
 

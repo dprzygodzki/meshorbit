@@ -1,5 +1,5 @@
 import {
-  Box3, DoubleSide, FileLoader, Group, LoadingManager, Mesh, MeshStandardMaterial, Points, PointsMaterial, Sphere,
+  Box3, DoubleSide, FileLoader, Group, Loader, LoadingManager, Mesh, MeshStandardMaterial, Points, PointsMaterial, Sphere,
 } from 'three';
 import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -8,21 +8,45 @@ import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 
 import { applyBambuColors } from './bambu-colors.js';
+import { markFallbackMaterial } from './model-colors.js';
 
 export const formats = Object.freeze(['3mf', 'glb', 'gltf', 'stl', 'obj', 'ply']);
 
 function createMaterial(vertexColors = false) {
-  return new MeshStandardMaterial({
+  const material = new MeshStandardMaterial({
     color: vertexColors ? 0xffffff : 0x6596bd,
     vertexColors,
     side: DoubleSide,
     roughness: 0.8,
   });
+  return vertexColors ? material : markFallbackMaterial(material);
 }
 
 function createMesh(geometry) {
   if (!geometry.hasAttribute('normal')) geometry.computeVertexNormals();
   return new Mesh(geometry, createMaterial(geometry.hasAttribute('color')));
+}
+
+function createPoints(geometry) {
+  const vertexColors = geometry.hasAttribute('color');
+  const material = new PointsMaterial({
+    color: vertexColors ? 0xffffff : 0x6596bd,
+    vertexColors,
+    size: 2,
+    sizeAttenuation: false,
+  });
+  return new Points(geometry, vertexColors ? material : markFallbackMaterial(material));
+}
+
+function markGltfFallbacks({ scene, parser }) {
+  scene.traverse((part) => {
+    if (!part.material) return;
+    if (parser.associations.get(part.material)?.materials !== undefined) return;
+    // The loader may convert materials when a primitive is drawn as points or lines.
+    const association = parser.associations.get(part);
+    const primitive = parser.json.meshes?.[association?.meshes]?.primitives[association?.primitives];
+    if (primitive?.material === undefined) markFallbackMaterial(part.material);
+  });
 }
 
 export function previewUrl(filename, origin) {
@@ -57,6 +81,9 @@ export async function loadModel(format, url) {
       try {
         const bytes = await new FileLoader(manager).setResponseType('arraybuffer').loadAsync(url);
         object = new ThreeMFLoader(manager).parse(bytes);
+        object.traverse((part) => {
+          if (part.material?.name === Loader.DEFAULT_MATERIAL_NAME) markFallbackMaterial(part.material);
+        });
         applyBambuColors(object, bytes);
       } finally {
         manager.itemEnd(url);
@@ -67,6 +94,7 @@ export async function loadModel(format, url) {
     case 'glb':
     case 'gltf': {
       const gltf = await new GLTFLoader(manager).loadAsync(url);
+      markGltfFallbacks(gltf);
       object = gltf.scene;
       break;
     }
@@ -82,14 +110,7 @@ export async function loadModel(format, url) {
     case 'ply': {
       const bytes = await new FileLoader(manager).setResponseType('arraybuffer').loadAsync(url);
       const geometry = new PLYLoader(manager).parse(bytes);
-      object = isPlyMesh(geometry, bytes)
-        ? createMesh(geometry)
-        : new Points(geometry, new PointsMaterial({
-          color: geometry.hasAttribute('color') ? 0xffffff : 0x6596bd,
-          vertexColors: geometry.hasAttribute('color'),
-          size: 2,
-          sizeAttenuation: false,
-        }));
+      object = isPlyMesh(geometry, bytes) ? createMesh(geometry) : createPoints(geometry);
       break;
     }
     default:

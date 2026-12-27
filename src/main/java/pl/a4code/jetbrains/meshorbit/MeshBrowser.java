@@ -1,6 +1,5 @@
 package pl.a4code.jetbrains.meshorbit;
 
-import com.intellij.DynamicBundle;
 import com.intellij.openapi.Disposable;
 import com.intellij.openapi.util.Disposer;
 import com.intellij.openapi.vfs.VirtualFile;
@@ -33,8 +32,7 @@ final class MeshBrowser {
         }
         boolean light = JBColor.isBright();
         String sourceName = file.equals(source) ? null : source.getFileName().toString();
-        String controlsLanguage = "pl".equals(DynamicBundle.getLocale().getLanguage()) ? "&controls=pl" : "";
-        String url = PreviewResources.pageUrl(file.getFileName().toString(), light, sourceName) + controlsLanguage;
+        String url = PreviewResources.pageUrl(file.getFileName().toString(), light, sourceName);
         var launchers = new PreviewLaunchers(source, light);
         JBCefBrowser browser = new JBCefBrowser();
         try {

@@ -23,8 +23,27 @@
       <!-- OPEN_IN_ACTIONS -->
       <button id="fit" type="button" disabled title="Fit model (F)" aria-label="Fit model (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
       <button id="reset" type="button" disabled title="Reset view (R)" aria-label="Reset view (R)"><svg class="reset-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10a8 8 0 1 1 .8 6"/></svg><span class="actual-size-icon" aria-hidden="true">1:1</span></button>
+      <button id="colors" type="button" popovertarget="preview-colors" title="Preview colors" aria-label="Preview colors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18h1.1a2.1 2.1 0 0 0 1.5-3.6 1.5 1.5 0 0 1 1.1-2.6H18a3 3 0 0 0 3-3C21 6.9 17 3 12 3Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7.5" r=".8"/><circle cx="14" cy="7.5" r=".8"/><circle cx="17" cy="10.5" r=".8"/></svg></button>
     </div>
   </header>
+  <div id="preview-colors" class="colors-panel" popover role="group" aria-label="Preview colors">
+    <section class="color-section" aria-labelledby="background-heading">
+      <div class="color-heading"><h2 id="background-heading">Background</h2><button id="reset-background" class="color-reset" type="button" aria-label="Reset background" disabled>Reset</button></div>
+      <div class="color-controls">
+        <input id="background-color" type="color" value="#edf2f7" aria-label="Background color">
+        <input id="background-hex" type="text" value="#edf2f7" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Background color hex value">
+        <div class="color-presets" role="group" aria-label="Background presets">
+          <button type="button" class="color-preset preset-light" data-background-color="#f5f5f5" aria-label="Light background"></button>
+          <button type="button" class="color-preset preset-gray" data-background-color="#808080" aria-label="Gray background"></button>
+          <button type="button" class="color-preset preset-dark" data-background-color="#20242b" aria-label="Dark background"></button>
+        </div>
+      </div>
+    </section>
+    <section id="model-colors" class="color-section" aria-labelledby="model-colors-heading" hidden>
+      <div class="color-heading"><h2 id="model-colors-heading">Model colors</h2><button id="reset-model-colors" class="color-reset" type="button" aria-label="Reset model colors" disabled>Reset</button></div>
+      <div id="model-color-list" class="model-color-list"></div>
+    </section>
+  </div>
   <main id="stage" class="stage" aria-label="Model preview">
     <canvas id="canvas" tabindex="0" aria-label="Interactive 3D view" aria-describedby="controls"></canvas>
     <div id="status" class="status" role="status" aria-live="polite">

@@ -81,7 +81,36 @@ button {
 :root[data-image-preview] #reset .actual-size-icon { display: block; }
 .open-in-action:hover, button:hover:enabled { background: var(--hover); border-color: var(--accent); }
 button:disabled { opacity: 0.45; cursor: default; }
-.open-in-action:focus-visible, button:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.open-in-action:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.colors-panel {
+  position: fixed;
+  inset: 62px 8px auto auto;
+  margin: 0;
+  width: min(320px, calc(100vw - 16px));
+  max-height: calc(100vh - 70px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 8px 24px #0003;
+}
+.color-section + .color-section { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 14px; }
+.color-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.color-heading h2 { margin: 0; font-size: 13px; font-weight: 650; }
+.color-reset { border: 1px solid var(--border); border-radius: 5px; padding: 3px 8px; font-size: 12px; }
+.color-controls, .model-color-item { display: flex; align-items: center; gap: 8px; }
+.model-color-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 8px; }
+.colors-panel input[type="color"] { width: 36px; height: 32px; flex: none; padding: 2px; border: 1px solid var(--border); border-radius: 5px; background: var(--panel); cursor: pointer; }
+.colors-panel input[type="text"] { width: 82px; min-width: 0; height: 32px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--panel); color: var(--text); font: inherit; }
+.color-presets { display: flex; gap: 5px; margin-left: auto; }
+.color-preset { width: 24px; height: 24px; border: 1px solid var(--border); border-radius: 50%; }
+.color-preset.preset-light { background: #f5f5f5; }
+.color-preset.preset-gray { background: #808080; }
+.color-preset.preset-dark { background: #20242b; }
+.color-preset:hover:enabled { border-color: var(--accent); }
 
 .stage {
   position: relative;
@@ -90,7 +119,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   background:
     linear-gradient(var(--grid) 1px, transparent 1px) center / 28px 28px,
     linear-gradient(90deg, var(--grid) 1px, transparent 1px) center / 28px 28px,
-    radial-gradient(ellipse at 50% 40%, var(--glow), var(--stage) 80%);
+    radial-gradient(ellipse at 50% 40%, var(--preview-background, var(--glow)), var(--preview-background, var(--stage)) 80%);
 }
 
 canvas { display: block; width: 100%; height: 100%; cursor: grab; }
